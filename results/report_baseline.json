@@ -1,0 +1,144 @@
+{
+  "keywords_plus_rules": {
+    "cases": 95,
+    "accuracy_pct": 77.9,
+    "accuracy_95ci": [
+      68.6,
+      85.1
+    ],
+    "wrong_approvals": 1,
+    "wrong_approval_rate_pct": 1.8,
+    "wrong_approval_95ci": [
+      0.3,
+      9.4
+    ],
+    "sent_to_human_pct": 51.6,
+    "confusion_expected_then_predicted": {
+      "approve": {
+        "approve": 29,
+        "reject": 0,
+        "manual_review": 10
+      },
+      "reject": {
+        "approve": 0,
+        "reject": 16,
+        "manual_review": 10
+      },
+      "manual_review": {
+        "approve": 1,
+        "reject": 0,
+        "manual_review": 29
+      }
+    },
+    "wrong_approval_ids": [
+      "C089"
+    ],
+    "mistakes": [
+      {
+        "id": "C001",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C005",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C014",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C015",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C016",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C021",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C022",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C024",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C025",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C030",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C031",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C036",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C037",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C045",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C046",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C050",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C052",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C053",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C069",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C080",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C089",
+        "expected": "manual_review",
+        "predicted": "approve"
+      }
+    ]
+  }
+}

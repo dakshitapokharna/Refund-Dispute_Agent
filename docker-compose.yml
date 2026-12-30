@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: refunds
+      POSTGRES_PASSWORD: refunds-local-only
+      POSTGRES_DB: refunds
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U refunds"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://refunds:refunds-local-only@db:5432/refunds
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      AGENT_MODE: ${AGENT_MODE:-auto}
+    ports:
+      - "127.0.0.1:8000:8000"   # no login yet, so this machine only
+
+volumes:
+  pgdata:

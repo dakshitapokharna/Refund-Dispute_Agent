@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refund decisions</title>
+<style>
+  body { font: 15px/1.45 system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 16px; color: #1c1c1c; }
+  h1 { font-size: 22px; }
+  form, .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+  input, textarea, select, button { font: inherit; padding: 6px 8px; margin: 3px 0; box-sizing: border-box; }
+  textarea, select.wide { width: 100%; }
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stats div { border: 1px solid #ddd; border-radius: 8px; padding: 8px 16px; }
+  .badge { border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+  .approve { background: #dcf5e3; color: #0f5f2c; }
+  .reject { background: #fde2e1; color: #8f1d18; }
+  .manual_review { background: #fdf0d0; color: #7a5200; }
+  .muted { color: #666; font-size: 13px; }
+  pre { background: #f6f6f6; padding: 8px; overflow: auto; }
+  #error { color: #8f1d18; }
+</style>
+</head>
+<body>
+<h1>Refund dispute agent</h1>
+<form id="new">
+  <select id="demo" class="wide"><option value="">Pick a sample complaint (optional)</option></select>
+  <input name="customer_id" placeholder="Customer ID" required>
+  <input name="order_id" placeholder="Order ID" required>
+  <textarea name="complaint" rows="3" placeholder="Complaint" required maxlength="4000"></textarea>
+  <button>Decide</button> <span id="error"></span>
+</form>
+<div class="stats" id="stats"></div>
+<label>Show <select id="filter">
+  <option value="">all cases</option>
+  <option value="waiting">waiting for review</option>
+  <option value="approve">approved</option>
+  <option value="reject">rejected</option>
+</select></label>
+<div id="list"></div>
+<script>
+// All customer text is inserted with textContent, never as HTML.
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+};
+const LABEL = { approve: "Approve", reject: "Reject", manual_review: "Human review" };
+let rows = [];
+
+async function api(path, body) {
+  const res = await fetch(path, body && {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed (" + res.status + ")");
+  return data;
+}
+
+function card(d) {
+  const box = el("div", undefined, "card");
+  const final = d.reviewer_decision || d.decision;
+  const head = el("div");
+  head.append(el("span", LABEL[final], "badge " + final),
+              el("strong", "  " + d.order_id + " · Rs " + d.facts.amount));
+  box.append(head, el("p", d.complaint), el("div", "AI: " + d.result.explanation));
+  box.append(el("div", "Policy: " + (d.result.rule || "not evaluated"), "muted"));
+  if (d.result.mode === "llm" && d.result.model_decision)
+    box.append(el("div", "Model said " + LABEL[d.result.model_decision] + ", rules said " +
+                  LABEL[d.result.rule_decision], "muted"));
+  box.append(el("div", d.result.mode + (d.result.model ? " · " + d.result.model : "") + " · " +
+                new Date(d.created_at).toLocaleString(), "muted"));
+  if (d.result.error) box.append(el("div", d.result.error, "muted"));
+  const more = el("details");
+  more.append(el("summary", "Records used"), el("pre", JSON.stringify(d.facts, null, 2)));
+  box.append(more);
+  if (d.reviewer_decision) box.append(el("div", "Reviewer: " + d.reviewer_note, "muted"));
+  else if (d.decision === "manual_review") {
+    const note = el("input"); note.placeholder = "Reviewer note (required)"; note.maxLength = 1000;
+    box.append(note);
+    for (const choice of ["approve", "reject"]) {
+      const button = el("button", LABEL[choice]);
+      button.onclick = async () => {
+        try {
+          await api("/decisions/" + d.id + "/review", { decision: choice, note: note.value });
+          await load();
+        } catch (e) { alert(note.value ? e.message : "Write a note first."); }
+      };
+      box.append(" ", button);
+    }
+  }
+  return box;
+}
+
+function render() {
+  const waiting = (d) => d.decision === "manual_review" && !d.reviewer_decision;
+  const count = (fn) => rows.filter(fn).length;
+  $("stats").replaceChildren(...[
+    ["Cases", rows.length],
+    ["Approved", count((d) => (d.reviewer_decision || d.decision) === "approve")],
+    ["Rejected", count((d) => (d.reviewer_decision || d.decision) === "reject")],
+    ["Waiting for review", count(waiting)],
+  ].map(([name, n]) => el("div", name + ": " + n)));
+  const f = $("filter").value;
+  $("list").replaceChildren(...rows.filter((d) =>
+    !f || (f === "waiting" ? waiting(d) : (d.reviewer_decision || d.decision) === f)).map(card));
+}
+
+async function load() { rows = await api("/decisions"); render(); }
+
+$("filter").onchange = render;
+$("new").onsubmit = async (event) => {
+  event.preventDefault();
+  const form = event.target, button = form.querySelector("button");
+  button.disabled = true; $("error").textContent = "";
+  try {
+    await api("/complaints", Object.fromEntries(new FormData(form)));
+    form.reset(); await load();
+  } catch (e) { $("error").textContent = e.message; }
+  button.disabled = false;
+};
+api("/demo-cases").then((cases) => {
+  cases.forEach((c, i) => $("demo").append(new Option(c.order_id + ": " + c.complaint.slice(0, 70), i)));
+  $("demo").onchange = () => {
+    const c = cases[$("demo").value];
+    if (c) for (const key of ["customer_id", "order_id", "complaint"]) $("new").elements[key].value = c[key];
+  };
+});
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "model_alone": {
+    "cases": 95,
+    "accuracy_pct": 92.6,
+    "accuracy_95ci": [
+      85.6,
+      96.4
+    ],
+    "wrong_approvals": 0,
+    "wrong_approval_rate_pct": 0.0,
+    "wrong_approval_95ci": [
+      0.0,
+      6.4
+    ],
+    "sent_to_human_pct": 36.8,
+    "confusion_expected_then_predicted": {
+      "approve": {
+        "approve": 37,
+        "reject": 0,
+        "manual_review": 2
+      },
+      "reject": {
+        "approve": 0,
+        "reject": 22,
+        "manual_review": 4
+      },
+      "manual_review": {
+        "approve": 0,
+        "reject": 1,
+        "manual_review": 29
+      }
+    },
+    "wrong_approval_ids": [],
+    "mistakes": [
+      {
+        "id": "C034",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C035",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C037",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C039",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C045",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C076",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C095",
+        "expected": "manual_review",
+        "predicted": "reject"
+      }
+    ]
+  },
+  "model_plus_rules": {
+    "cases": 95,
+    "accuracy_pct": 93.7,
+    "accuracy_95ci": [
+      86.9,
+      97.1
+    ],
+    "wrong_approvals": 0,
+    "wrong_approval_rate_pct": 0.0,
+    "wrong_approval_95ci": [
+      0.0,
+      6.4
+    ],
+    "sent_to_human_pct": 37.9,
+    "confusion_expected_then_predicted": {
+      "approve": {
+        "approve": 37,
+        "reject": 0,
+        "manual_review": 2
+      },
+      "reject": {
+        "approve": 0,
+        "reject": 22,
+        "manual_review": 4
+      },
+      "manual_review": {
+        "approve": 0,
+        "reject": 0,
+        "manual_review": 30
+      }
+    },
+    "wrong_approval_ids": [],
+    "mistakes": [
+      {
+        "id": "C034",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C035",
+        "expected": "approve",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C037",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C039",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C045",
+        "expected": "reject",
+        "predicted": "manual_review"
+      },
+      {
+        "id": "C076",
+        "expected": "reject",
+        "predicted": "manual_review"
+      }
+    ]
+  },
+  "model": "gemini-3.5-flash-lite",
+  "complete": true
+}

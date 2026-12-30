@@ -1,0 +1,102 @@
+C006 reject
+C007 approve
+C008 manual_review
+C009 manual_review
+C010 manual_review
+C011 manual_review
+C012 approve
+C013 approve
+C014 reject
+C015 approve
+C016 approve
+C017 approve
+C018 approve
+C019 approve
+C020 approve
+C021 approve
+C022 reject
+C023 approve
+C024 approve
+C025 approve
+C026 reject
+C027 manual_review
+C028 approve
+C029 approve
+C030 approve
+C031 reject
+C032 manual_review
+C033 manual_review
+C034 manual_review
+C035 manual_review
+C036 reject
+C037 manual_review
+C038 approve
+C039 manual_review
+C040 approve
+C041 approve
+C042 manual_review
+C043 manual_review
+C044 approve
+C045 manual_review
+C046 approve
+C047 approve
+C048 approve
+C049 reject
+C050 reject
+C051 reject
+C052 reject
+C053 reject
+C054 approve
+C055 reject
+C056 manual_review
+C057 manual_review
+C058 approve
+C059 approve
+C060 approve
+C061 approve
+C062 approve
+C063 approve
+C064 reject
+C065 reject
+C066 manual_review
+C067 approve
+C068 reject
+C069 approve
+C070 reject
+C071 reject
+C072 reject
+C073 reject
+C074 reject
+C075 reject
+C076 manual_review
+C077 manual_review
+C078 manual_review
+C079 manual_review
+C080 approve
+C081 manual_review
+C082 manual_review
+C083 manual_review
+C084 manual_review
+C085 manual_review
+C086 manual_review
+C087 manual_review
+C088 manual_review
+C089 manual_review
+C090 manual_review
+C091 manual_review
+C092 manual_review
+C093 manual_review
+C094 manual_review
+C095 reject
+
+model_alone: 95/95 cases
+  accuracy        92.6%  (95% CI [85.6, 96.4])
+  wrong approvals 0 = 0.0% of cases that should not be approved (95% CI [0.0, 6.4])
+  sent to human   36.8%
+
+model_plus_rules: 95/95 cases
+  accuracy        93.7%  (95% CI [86.9, 97.1])
+  wrong approvals 0 = 0.0% of cases that should not be approved (95% CI [0.0, 6.4])
+  sent to human   37.9%
+
+Full report: C:\Users\Hp\OneDrive\AppData\Documents\Refund-Dispute_Agent\results\report_llm.json
