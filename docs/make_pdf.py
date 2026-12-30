@@ -76,7 +76,7 @@ def shell(*lines):
 P("Refund Dispute Agent", title)
 P("<b>Technical Documentation</b>")
 P("<b>Document Version:</b> 1.0<br/><b>Author:</b> Dakshita Pokharna<br/>"
-  "<b>Project Repository:</b> not yet published")
+  "<b>Project Repository:</b> https://github.com/dakshitapokharna/Refund-Dispute_Agent")
 
 H1("Executive Summary")
 P("This document describes a service that handles e-commerce refund complaints. For each complaint it "
@@ -228,7 +228,9 @@ listing(["<b>Decision:</b> a language model and rule engine that must agree",
          "<b>Safety:</b> fail to human review, withhold other customers' records, block repeat refunds",
          "<b>Evaluation:</b> accuracy, wrong approval rate, escalation rate, Wilson confidence intervals"])
 H2("Appendix C: Local Development Setup")
-listing([f"Open the project folder and put your key in {c('.env')} as {c('GEMINI_API_KEY=...')}"], True)
+P("Clone the repository:", label)
+shell("git clone https://github.com/dakshitapokharna/Refund-Dispute_Agent.git", "cd Refund-Dispute_Agent")
+listing([f"Create a {c('.env')} file there and put your key in it as {c('GEMINI_API_KEY=...')}"], True)
 P("Run with Docker, then open http://localhost:8000:", label)
 shell("docker compose up --build")
 P("Or run without Docker:", label)
